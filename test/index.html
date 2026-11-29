@@ -24,27 +24,22 @@
 <div class="controls">
 
     <!-- 年 -->
-
     <label>
         表示年:
-        <span id="threshold-label">1950</span>
+        <span id="year-label">1950</span>
     </label>
-
     <input
         type="range"
-        id="threshold"
+        id="year-va"
         min="1860"
         max="2100"
         value="1950">
 
-
     <!-- 月 -->
-
     <label>
         月:
         <span id="month-label">1</span>
     </label>
-
     <input
         type="range"
         id="month-va"
@@ -52,14 +47,11 @@
         max="12"
         value="1">
 
-
     <!-- 日 -->
-
     <label>
         日:
         <span id="day-label">1</span>
     </label>
-
     <input
         type="range"
         id="day-va"
@@ -67,173 +59,86 @@
         max="31"
         value="1">
 
-
     <hr>
 
-
     <!-- フィルタ -->
-
     <label>
         <input
             type="checkbox"
             id="time-filter-toggle"
             checked>
-
         時系列有効
         <br>
         （外すと全時代を表示）
     </label>
-
-
     <label>
         <input
             type="checkbox"
             id="name-filter-toggle">
-
         駅名表示
     </label>
-
-
     <label>
         <input
             type="checkbox"
             id="icon-filter-toggle"
             checked>
-
         駅表示
     </label>
 
-
     <hr>
 
-
     <!-- 線路数凡例 -->
-
     <input
         type="button"
         value="線路数"
         onclick="botan()">
-
-
     <div
         id="line_figure"
         style="display:none">
-
-        <p>
-            <div class="ein"></div>
-            単線（1線）
-        </p>
-
-        <p>
-            <div class="zwei"></div>
-            複線（2線）
-        </p>
-
-        <p>
-            <div class="drei"></div>
-            三線（3線）
-        </p>
-
-        <p>
-            <div class="vier"></div>
-            複々線（4線）
-        </p>
-
-        <p>
-            <div class="sechs"></div>
-            三複線（6線）
-        </p>
-
-        <p>
-            <div class="sieben"></div>
-            五複線（10線）
-        </p>
-
+        <p><div class="ein"></div> 単線（1線）</p>
+        <p><div class="zwei"></div> 複線（2線）</p>
+        <p><div class="drei"></div> 三線（3線）</p>
+        <p><div class="vier"></div> 複々線（4線）</p>
+        <p><div class="sechs"></div> 三複線（6線）</p>
+        <p><div class="sieben"></div> 五複線（10線）</p>
     </div>
-
 
     <hr>
 
-
-    <!-- 種別 -->
-
+    <!-- 運営 -->
     <label>
-
         <input
             type="radio"
             id="N05_001"
             name="layer"
             value="1">
-
-        種別
-
+        運営
     </label>
-
     <div
         id="aaa"
         style="display:none">
-
-        <p>
-            <div class="red_line"></div>
-            新幹線
-        </p>
-
-        <p>
-            <div class="black_line"></div>
-            国鉄・JR
-        </p>
-
-        <p>
-            <div class="navy_line"></div>
-            公営
-        </p>
-
-        <p>
-            <div class="blue_line"></div>
-            私鉄
-        </p>
-
-        <p>
-            <div class="green_line"></div>
-            第三セクター
-        </p>
-
-        <p>
-            <div class="purple_line"></div>
-            簡易軌道
-        </p>
-
-        <p>
-            <div class="brown_line"></div>
-            森林鉄道・林用軌道
-        </p>
-
-        <p>
-            <div class="gray_line"></div>
-            専用線・側線等
-        </p>
-
+        <p><div class="red_line"></div> 新幹線</p>
+        <p><div class="black_line"></div>国鉄・JR</p>
+        <p><div class="navy_line"></div> 公営</p>
+        <p><div class="blue_line"></div> 私鉄</p>
+        <p><div class="green_line"></div> 第三セクター</p>
+        <p><div class="purple_line"></div> 簡易軌道</p>
+        <p><div class="brown_line"></div> 森林鉄道・林用軌道</p>
+        <p><div class="gray_line"></div> 専用線・側線等</p>
     </div>
 
-
     <!-- 軌間 -->
-
     <label>
-
         <input
             type="radio"
             id="gauge"
             name="layer"
             value="2">
-
         軌間
-
     </label>
-
     <div
         id="iii"
         style="display:none">
-
         <p><div class="red_line"></div>1435mm</p>
         <p><div class="darkgreen_line"></div>1391mm</p>
         <p><div class="navy_line"></div>1372mm</p>
@@ -249,28 +154,20 @@
         <p><div class="pink_line"></div>モノレール</p>
         <p><div class="orange_line"></div>新交通</p>
         <p><div class="gray_line"></div>バス</p>
-
     </div>
 
-
     <!-- 電化 -->
-
     <label>
-
         <input
             type="radio"
             id="Electrific"
             name="layer"
             value="3">
-
         電化
-
     </label>
-
     <div
         id="uuu"
         style="display:none">
-
         <p><div class="red_line"></div>AC 25000V</p>
         <p><div class="pink_line"></div>AC 20000V</p>
         <p><div class="orange_line"></div>AC 600V</p>
@@ -282,45 +179,35 @@
         <p><div class="brown_line"></div>DC 550V</p>
 
         <p><div class="black_line"></div>非電化</p>
-
     </div>
-
 </div>
 
 
 <!-- Leaflet -->
-
 <script
 src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
 </script>
 
 
 <!-- 設定 -->
-
 <script src="javascript/config.js"></script>
 
 <!-- 時系列 -->
-
 <script src="javascript/filters.js"></script>
 
 <!-- 路線スタイル -->
-
 <script src="javascript/style.js"></script>
 
 <!-- 駅アイコン -->
-
 <script src="javascript/markers.js"></script>
 
 <!-- ポップアップ -->
-
 <script src="javascript/popup.js"></script>
 
 <!-- UI -->
-
 <script src="javascript/ui.js"></script>
 
 <!-- 本体 -->
-
 <script src="javascript/app.js"></script>
 
 </body>
