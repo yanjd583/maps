@@ -29,7 +29,7 @@ function getStationIconInfo(feature) {
         type === '合図所'
     ) {
         return {
-            iconUrl: 'sig_sta.svg',
+            iconUrl: 'icon/sig_sta.svg',
             iconSize: [11, 11]
         };
     }
@@ -42,7 +42,7 @@ function getStationIconInfo(feature) {
         type === '操車場'
     ) {
         return {
-            iconUrl: 'fre_sta.svg',
+            iconUrl: 'icon/fre_sta.svg',
             iconSize: [12, 12]
         };
     }
@@ -53,14 +53,14 @@ function getStationIconInfo(feature) {
         type === '臨時バス停'
     ) {
         return {
-            iconUrl: 'bus_sta.svg',
+            iconUrl: 'icon/bus_sta.svg',
             iconSize: [11, 11]
         };
     }
 
     // 通常駅
     return {
-        iconUrl: 'sta.svg',
+        iconUrl: 'icon/sta.svg',
         iconSize: [10, 10]
     };
 }

@@ -95,19 +95,19 @@ const LABEL_CONFIG = {
 
 const ICON_CONFIG = {
     station: {
-        url: "sta.svg",
+        url: "icon/sta.svg",
         size: [10, 10]
     },
     signal: {
-        url: "sig_sta.svg",
+        url: "icon/sig_sta.svg",
         size: [11, 11]
     },
     freight: {
-        url: "fre_sta.svg",
+        url: "icon/fre_sta.svg",
         size: [12, 12]
     },
     bus: {
-        url: "bus_sta.svg",
+        url: "icon/bus_sta.svg",
         size: [11, 11]
     }
 };
