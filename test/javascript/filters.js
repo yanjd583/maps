@@ -16,7 +16,7 @@ filters.js
 function getCurrentDateNumber() {
 
     const year =
-        document.getElementById('threshold')
+        document.getElementById('year-va')
         .value;
 
     const month =
@@ -179,10 +179,10 @@ function stationNameFilter(
 function updateDateLabels() {
 
     document.getElementById(
-        'threshold-label'
+        'year-label'
     ).textContent =
         document.getElementById(
-            'threshold'
+            'year-va'
         ).value;
 
     document.getElementById(

@@ -20,7 +20,7 @@ function getOwnerColor(owner) {
            owner === '5' ? '#008800' :   // 第三セクター
            owner === '6' ? '#880088' :   // 簡易軌道
            owner === '7' ? '#773300' :   // 森林鉄道
-                             '#777777';  // その他
+                           '#777777' ;  // その他
 }
 
 
@@ -48,7 +48,7 @@ function getGaugeColor(gauge) {
            gauge === 2    ? '#dd6600' :   // 新交通
            gauge === 3    ? '#777777' :   // バス
 
-                             '#000000';
+                            '#000000' ;   // その他
 }
 
 
@@ -71,7 +71,7 @@ function getElectrificColor(electrific) {
 
            electrific === 'バス'      ? '#777777' :
 
-                                         '#000000';
+                                        '#000000' ;
 }
 
 
@@ -84,11 +84,9 @@ function getLineWeight(feature) {
 
     const lineNum =
         Number(feature.properties.line);
-
     if (isNaN(lineNum)) {
         return 2;
     }
-
     return Math.max(1, lineNum * 2);
 }
 
@@ -99,10 +97,8 @@ function getLineWeight(feature) {
 -------------------------------------------------
 */
 function ownerMode() {
-
     const radio =
         document.getElementById('N05_001');
-
     return radio && radio.checked;
 }
 
@@ -113,10 +109,8 @@ function ownerMode() {
 -------------------------------------------------
 */
 function gaugeMode() {
-
     const radio =
         document.getElementById('gauge');
-
     return radio && radio.checked;
 }
 
@@ -127,10 +121,8 @@ function gaugeMode() {
 -------------------------------------------------
 */
 function electrificMode() {
-
     const radio =
         document.getElementById('Electrific');
-
     return radio && radio.checked;
 }
 
@@ -141,14 +133,10 @@ function electrificMode() {
 -------------------------------------------------
 */
 function getRailStyle(feature) {
-
     const style = {
-
         weight:
             getLineWeight(feature),
-
         opacity: 1.0,
-
         color: '#000000'
     };
 
@@ -159,14 +147,12 @@ function getRailStyle(feature) {
     ---------------------------------------------
     */
     if (ownerMode()) {
-
         style.color =
             getOwnerColor(
                 String(
                     feature.properties.N05_001
                 )
             );
-
         return style;
     }
 
@@ -177,14 +163,12 @@ function getRailStyle(feature) {
     ---------------------------------------------
     */
     if (gaugeMode()) {
-
         style.color =
             getGaugeColor(
                 Number(
                     feature.properties.gauge
                 )
             );
-
         return style;
     }
 
@@ -195,12 +179,10 @@ function getRailStyle(feature) {
     ---------------------------------------------
     */
     if (electrificMode()) {
-
         style.color =
             getElectrificColor(
                 feature.properties.Electrific
             );
-
         return style;
     }
 

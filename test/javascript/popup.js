@@ -42,38 +42,17 @@ function buildRailPopup(feature) {
 
 <hr>
 
-会社:
-${popupValue(p.N05_003)}
-<br>
-
-軌間:
-${popupValue(p.gauge)} mm
-<br>
-
-電化:
-${popupValue(p.Electrific)}
-<br>
-
-線路数:
-${popupValue(p.line)}
-<br>
+会社:${popupValue(p.N05_003)}<br>
+軌間:${popupValue(p.gauge)} mm<br>
+電化:${popupValue(p.Electrific)}<br>
+線路数:${popupValue(p.line)}<br>
 
 <hr>
 
-原開業日:
-${popupValue(p.start_org)}
-<br>
-
-表示開始日:
-${popupValue(p.start)}
-<br>
-
-表示終了日:
-${popupValue(p.end)}
-<br>
-
-原廃止日:
-${popupValue(p.end_org)}
+原開業日:${popupValue(p.start_org)}<br>
+表示開始日:${popupValue(p.start)}<br>
+表示終了日:${popupValue(p.end)}<br>
+原廃止日:${popupValue(p.end_org)}
 
 </div>
 `;
@@ -92,45 +71,24 @@ function buildStationPopup(feature) {
     return `
 <div class="popup-station">
 
-<b>
-${popupValue(p.N05_011)}
-</b>
+<b>${popupValue(p.N05_011)}</b>
 
 <hr>
 
-種別:
-${popupValue(p.type)}
-<br>
-
-会社:
-${popupValue(p.N05_003)}
-<br>
-
-路線:
-${popupValue(p.N05_002)}
-<br>
+種別:${popupValue(p.type)}<br>
+会社:${popupValue(p.N05_003)}<br>
+路線:${popupValue(p.N05_002)}<br>
 
 <hr>
 
-原開業日:
-${popupValue(p.start_org)}
-<br>
-
-表示開始日:
-${popupValue(p.start)}
-<br>
-
-表示終了日:
-${popupValue(p.end)}
-<br>
-
-原廃止日:
-${popupValue(p.end_org)}
+原開業日:${popupValue(p.start_org)}<br>
+表示開始日:${popupValue(p.start)}<br>
+表示終了日:${popupValue(p.end)}<br>
+原廃止日:${popupValue(p.end_org)}
 
 </div>
 `;
 }
-
 
 /*
 -------------------------------------------------

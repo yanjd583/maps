@@ -23,7 +23,7 @@ function updateDateLabels() {
 
     const year =
         document.getElementById(
-            'threshold'
+            'year-va'
         );
 
     const month =
@@ -37,7 +37,7 @@ function updateDateLabels() {
         );
 
     document.getElementById(
-        'threshold-label'
+        'year-label'
     ).textContent = year.value;
 
     document.getElementById(
@@ -211,7 +211,7 @@ function initializeUI() {
     */
     document
         .getElementById(
-            'threshold'
+            'year-va'
         )
         .addEventListener(
             'input',

@@ -28,7 +28,6 @@ function getStationIconInfo(feature) {
         type === '分界点' ||
         type === '合図所'
     ) {
-
         return {
             iconUrl: 'sig_sta.svg',
             iconSize: [11, 11]
@@ -42,7 +41,6 @@ function getStationIconInfo(feature) {
         type === '仮貨物駅' ||
         type === '操車場'
     ) {
-
         return {
             iconUrl: 'fre_sta.svg',
             iconSize: [12, 12]
@@ -54,7 +52,6 @@ function getStationIconInfo(feature) {
         type === 'バス停' ||
         type === '臨時バス停'
     ) {
-
         return {
             iconUrl: 'bus_sta.svg',
             iconSize: [11, 11]
@@ -76,9 +73,7 @@ pointToLayerから呼び出す
 -------------------------------------------------
 */
 function createStationMarker(feature, latlng) {
-
     const info = getStationIconInfo(feature);
-
     return L.marker(
         latlng,
         {
@@ -97,7 +92,6 @@ function createStationMarker(feature, latlng) {
 -------------------------------------------------
 */
 function createStationNameMarker(feature, latlng) {
-
     return L.marker(
         latlng,
         {
@@ -121,20 +115,19 @@ function createStationNameMarker(feature, latlng) {
 -------------------------------------------------
 */
 function stationLabelVisible(map) {
-
     const toggle =
         document.getElementById(
             'name-filter-toggle'
         );
-
     if (!toggle.checked) {
         return false;
     }
-
-    if (map.getZoom() < 11) {
+    if (
+        map.getZoom() <
+        LABEL_CONFIG.minZoom
+    ) {
         return false;
     }
-
     return true;
 }
 
@@ -145,7 +138,6 @@ function stationLabelVisible(map) {
 -------------------------------------------------
 */
 function stationIconVisible() {
-
     return document
         .getElementById(
             'icon-filter-toggle'
@@ -176,7 +168,6 @@ function stationCategory(feature) {
         ||
         type.includes('分岐')
     ) {
-
         return 'signal';
     }
 
@@ -185,14 +176,12 @@ function stationCategory(feature) {
         ||
         type === '操車場'
     ) {
-
         return 'freight';
     }
 
     if (
         type.includes('バス')
     ) {
-
         return 'bus';
     }
 
