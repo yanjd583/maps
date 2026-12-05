@@ -90,35 +90,6 @@ function createPopup(feature) {
     return html;
 }
 
-function loadExpLayer(year){
-    const config = layerConfigs.exp;
-    fetch(config.files[year])
-    .then(response => response.json())
-    .then(data => {
-        if(expLayer){map.removeLayer(expLayer);}
-        expLayer = L.geoJSON(
-            data,
-            {
-                style:function(feature){
-                    const color =
-                        getFeatureColor(
-                            feature,
-                            config
-                        );
-                    return {color:"#000",
-                            fillColor:color,
-                            weight:1,
-                            fillOpacity:0.6};
-                },
-                onEachFeature:
-                function(feature, layer){
-                    layer.bindPopup(createPopup(feature));
-                }
-            }
-        );
-        expLayer.addTo(map);
-    });
-}
 
 
 //====================================================
@@ -152,7 +123,7 @@ function loadGeoJSON(layerKey) {
                                     color: "#000",
                                     weight: 0.5,
                                     opacity: 1,
-                                    fillOpacity: 0.3
+                                    fillOpacity: 1
                                 }
                             );
                         },
@@ -163,6 +134,13 @@ function loadGeoJSON(layerKey) {
                 }
             );
             layer.addTo(map);
+
+            if(layerKey === "1950" ||
+               layerKey === "1995" ||
+               layerKey === "2025"){
+                layer.bringToBack();
+            }
+
             layerControl.addOverlay(layer, layerKey);
         })
         .catch(error => {console.error(layerKey, error);});
