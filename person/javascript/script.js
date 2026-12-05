@@ -6,8 +6,25 @@ const map = L.map("map").setView([35.681, 139.767], 10);
 
 L.tileLayer(
     "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {attribution:"&copy; OpenStreetMap contributors"}
+    {attribution: "&copy; OpenStreetMap contributors"}
 ).addTo(map);
+
+
+//====================
+// Pane設定
+//====================
+
+// 経県値（背景）
+map.createPane("expPane");
+map.getPane("expPane").style.zIndex = 100;
+
+// メモ（前面）
+map.createPane("memoPane");
+map.getPane("memoPane").style.zIndex = 200;
+
+// 駅名（前面）
+map.createPane("ekimeiPane");
+map.getPane("ekimeiPane").style.zIndex = 300;
 
 
 //====================================================
@@ -16,6 +33,7 @@ L.tileLayer(
 
 const layerConfigs = {
     1950: {
+        pane: "expPane",
         file: "keikenchi/50.geojson",
         attribute: "N03_008",
         colorMap: {"1": "#0446ff88",
@@ -27,7 +45,8 @@ const layerConfigs = {
     },
 
     1995: {
-        files: "keikenchi/95.geojson",
+        pane: "expPane",
+        file: "keikenchi/95.geojson",
         attribute: "N03_008",
         colorMap: {"1": "#0446ff88",
                    "2": "#00aaff88",
@@ -37,6 +56,7 @@ const layerConfigs = {
         defaultColor: "#ffffff88"
     },
     2025: {
+        pane: "expPane",
         file: "keikenchi/25.geojson",
         attribute: "N03_008",
         colorMap: {"1": "#0446ff88",
@@ -47,19 +67,21 @@ const layerConfigs = {
         defaultColor: "#ffffff88"
     },
 
+    memo: {
+        pane: "memoPane",
+        file: "memo/ekimemo.geojson",
+        attribute: "memo_TF",
+        colorMap: {"1": "#00aa00"},
+        defaultColor: "#000000"
+    },
+
     ekimei: {
+        pane: "ekimeiPane",
         file: "ekimei/station.geojson",
         attribute: "eki_TF",
         colorMap: {"1": "#ff0000"},
         defaultColor: "#0000ff"
     },
-
-    memo: {
-        file: "memo/ekimemo.geojson",
-        attribute: "memo_TF",
-        colorMap: {"1": "#00aa00"},
-        defaultColor: "#000000"
-    }
 
 };
 
@@ -100,37 +122,36 @@ function loadGeoJSON(layerKey) {
     const config = layerConfigs[layerKey];
     fetch(config.file)
         .then(response => response.json())
-        .then(data => {
+        .then(data => {        
             const layer = L.geoJSON(
                 data,
                 {
-                    style: function (feature) {
+                    pane: config.pane,
+                    style: function(feature) {
                         const color = getFeatureColor(feature, config);
                         return {color: "#000",
                                 fillColor: color,
                                 weight: 0.5,
                                 fillOpacity: 0.6};
                     },
-
-                    pointToLayer:
-                        function (feature, latlng) {
-                            const color = getFeatureColor(feature, config);
-                            return L.circleMarker(
-                                latlng,
-                                {
-                                    radius: 4,
-                                    fillColor: color,
-                                    color: "#000",
-                                    weight: 0.5,
-                                    opacity: 1,
-                                    fillOpacity: 1
-                                }
-                            );
-                        },
-                    onEachFeature:
-                        function (feature, layer) {
-                            layer.bindPopup(createPopup(feature));
-                        }
+                
+                    pointToLayer: function(feature, latlng) {
+                        const color = getFeatureColor(feature, config);
+                        return L.circleMarker(
+                            latlng,
+                            {pane: config.pane,
+                             radius: 4,
+                             fillColor: color,
+                             color: "#000",
+                             weight: 0.5,
+                             opacity: 1,
+                             fillOpacity: 0.3}
+                        );
+                    },
+                
+                    onEachFeature: function(feature, layer) {
+                        layer.bindPopup(createPopup(feature));
+                    }
                 }
             );
             layer.addTo(map);
@@ -151,14 +172,7 @@ function loadGeoJSON(layerKey) {
 // レイヤコントロール
 //====================================================
 
-const layerControl =
-    L.control.layers(
-        {},
-        {},
-        {},
-        {},
-        {}
-    ).addTo(map);
+
 
 
 //====================================================
@@ -170,5 +184,4 @@ loadGeoJSON("1995");
 loadGeoJSON("2025");
 
 loadGeoJSON("memo");
-
 loadGeoJSON("ekimei");
