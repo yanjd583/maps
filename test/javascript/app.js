@@ -48,8 +48,6 @@ let regionData = [];
 
 let currentLayers = [];
 
-let railLayerPool = [];
-
 let mapRedrawTimer = null;
 /*
 -------------------------------------------------
@@ -139,10 +137,6 @@ async function loadAllGeoJSON() {
                             station
                         );
 
-                        const railBounds =
-                            L.geoJSON(rail)
-                             .getBounds();
-
                         return {
                         
                             ...region,
@@ -151,8 +145,13 @@ async function loadAllGeoJSON() {
                         
                             station,
                         
-                            bounds:
-                                railBounds
+                            railBounds:
+                                L.geoJSON(rail)
+                                  .getBounds(),
+
+                            stationBounds:
+                                L.geoJSON(station)
+                                  .getBounds()
                         
                         };
                     }
@@ -161,8 +160,6 @@ async function loadAllGeoJSON() {
             );
 
         regionData = results;
-
-        buildRailLayerPool();
 
         updateLayer();
 
@@ -282,81 +279,20 @@ function updateLayer() {
     const currentDate =
         getCurrentDateNumber();
 
-    /*
-    ==================================
-    路線レイヤ再利用
-    ==================================
-    */
+    const timeFilterEnabled =
+        document.getElementById(
+            'time-filter-toggle'
+        ).checked;
 
-    railLayerPool.forEach(
-        item => {
+    const styleMode =
+        getCurrentStyleMode();
 
-            if (
-                !featureOnScreen(
-                    item
-                )
-            ) {
-            
-                if (
-                    map.hasLayer(
-                        item.layer
-                    )
-                ) {
-                
-                    map.removeLayer(
-                        item.layer
-                    );
-                }
-            
-                return;
-            }
-
-            const visible =
-                featureVisibleFast(
-                    item.feature,
-                    currentDate
-                );
-
-            if (visible) {
-            
-                item.layer.setStyle(
-                    getRailStyle(
-                        item.feature
-                    )
-                );
-            
-                if (
-                    !map.hasLayer(
-                        item.layer
-                    )
-                ) {
-                
-                    item.layer.addTo(
-                        map
-                    );
-                }
-
-            } else {
-
-                if (
-                    map.hasLayer(
-                        item.layer
-                    )
-                ) {
-
-                    map.removeLayer(
-                        item.layer
-                    );
-                }
-
-            }
-
-        }
-    );
+    const mapBounds =
+        map.getBounds();
 
     /*
     ==================================
-    駅・駅名はまだ従来方式
+    地域ごとの路線レイヤ
     ==================================
     */
 
@@ -364,11 +300,96 @@ function updateLayer() {
         region => {
 
             if (
-                !map.getBounds()
-                     .pad(0.5)
-                     .intersects(
-                          region.bounds
-                      )
+                !mapBounds
+                    .pad(0.5)
+                    .intersects(
+                        region.railBounds
+                    )
+
+            ) {
+            
+                if (
+                    region.railLayer &&
+                    map.hasLayer(
+                        region.railLayer
+                    )
+                ) {
+                
+                    map.removeLayer(
+                        region.railLayer
+                    );
+                }
+            
+            } else {
+
+                const layerNeedsRefresh =
+                    !region.railLayer ||
+                    region.railLayerDate !== currentDate ||
+                    region.railLayerTimeFilterEnabled !==
+                        timeFilterEnabled;
+
+                if (layerNeedsRefresh) {
+
+                    if (
+                        region.railLayer &&
+                        map.hasLayer(
+                            region.railLayer
+                        )
+                    ) {
+                        map.removeLayer(
+                            region.railLayer
+                        );
+                    }
+
+                    region.railLayer =
+                        createRailLayer(
+                            region
+                        );
+
+                    region.railLayerDate =
+                        currentDate;
+
+                    region.railLayerTimeFilterEnabled =
+                        timeFilterEnabled;
+
+                    region.railLayerStyleMode =
+                        styleMode;
+
+                } else if (
+                    region.railLayerStyleMode !==
+                    styleMode
+                ) {
+
+                    region.railLayer.eachLayer(
+                        layer =>
+                            layer.setStyle(
+                                getRailStyle(
+                                    layer.feature
+                                )
+                            )
+                    );
+
+                    region.railLayerStyleMode =
+                        styleMode;
+                }
+
+                if (
+                    !map.hasLayer(
+                        region.railLayer
+                    )
+                ) {
+                    region.railLayer.addTo(
+                        map
+                    );
+                }
+            }
+
+            if (
+                !mapBounds
+                    .pad(0.5)
+                    .intersects(
+                        region.stationBounds
+                    )
             ) {
                 return;
             }
@@ -410,60 +431,6 @@ function updateLayer() {
 }
 
 
-function buildRailLayerPool() {
-
-    regionData.forEach(region => {
-
-        region.rail.features.forEach(feature => {
-
-            const layer =
-                L.geoJSON(
-                    feature,
-                    {
-                        renderer:
-                            canvasRenderer,
-
-                        style:
-                            getRailStyle,
-
-                        onEachFeature:
-                            addRailPopup
-                    }
-                );
-
-            const bounds =
-                layer.getBounds();
-
-            railLayerPool.push({
-
-                region,
-
-                feature,
-
-                layer,
-
-                bounds
-
-            });
-
-        });
-
-    });
-
-}
-
-function featureOnScreen(
-    item
-) {
-
-    const mapBounds =
-        map.getBounds()
-        .pad(0.5);
-
-    return mapBounds.intersects(
-        item.bounds
-    );
-}
 
 /*
 -------------------------------------------------
