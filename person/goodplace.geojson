@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "ekimemo",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::6668" } },
+"features": [
+{ "type": "Feature", "properties": { "type": null, "name": null, "placee_TF": null }, "geometry": { "type": "Point", "coordinates": [ 132.914112357015455, 34.774086490333801 ] } },
+{ "type": "Feature", "properties": { "type": "飲食店", "name": "さち", "placee_TF": 1 }, "geometry": { "type": "Point", "coordinates": [ 133.229197497522307, 34.575036126742717 ] } }
+]
+}
