@@ -49,6 +49,8 @@ let regionData = [];
 let currentLayers = [];
 
 let railLayerPool = [];
+
+let mapRedrawTimer = null;
 /*
 -------------------------------------------------
 レイヤ削除
@@ -471,30 +473,26 @@ function featureOnScreen(
 
 map.on(
     'zoomend',
-    () => {
-
-        const nameToggle =
-            document.getElementById(
-                'name-filter-toggle'
-            );
-
-        if (
-            nameToggle.checked
-        ) {
-
-            updateLayer();
-        }
-    }
+    requestMapUpdate
 );
 
 map.on(
     'moveend',
-    () => {
-
-        updateLayer();
-
-    }
+    requestMapUpdate
 );
+
+function requestMapUpdate(){
+
+    clearTimeout(
+        mapRedrawTimer
+    );
+
+    mapRedrawTimer =
+        setTimeout(
+            updateLayer,
+            100
+        );
+}
 
 /*
 -------------------------------------------------
