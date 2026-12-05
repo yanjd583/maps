@@ -16,15 +16,15 @@ L.tileLayer(
 
 // 経県値（背景）
 map.createPane("expPane");
-map.getPane("expPane").style.zIndex = 100;
+map.getPane("expPane").style.zIndex = 300;
 
 // メモ（前面）
 map.createPane("memoPane");
-map.getPane("memoPane").style.zIndex = 200;
+map.getPane("memoPane").style.zIndex = 400;
 
 // 駅名（前面）
 map.createPane("ekimeiPane");
-map.getPane("ekimeiPane").style.zIndex = 300;
+map.getPane("ekimeiPane").style.zIndex = 500;
 
 //====================================================
 // レイヤ管理
