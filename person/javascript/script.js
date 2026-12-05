@@ -133,7 +133,7 @@ function loadExpLayer(year){
 
                     return {
 
-                        color:color,
+                        color:"#000",
                         fillColor:color,
                         weight:2,
                         fillOpacity:0.6
@@ -270,7 +270,7 @@ const layerControl =
         {},
         {},
         {
-            collapsed: false
+//            collapsed: false
         }
     ).addTo(map);
 
