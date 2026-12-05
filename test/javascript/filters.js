@@ -13,6 +13,28 @@ filters.js
 19870401
 -------------------------------------------------
 */
+function preprocessGeoJSON(data) {
+
+    data.features.forEach(
+        feature => {
+
+            feature.properties.startNum =
+                Number(
+                    feature.properties.start
+                    .replaceAll('-', '')
+                );
+
+            feature.properties.endNum =
+                Number(
+                    feature.properties.end
+                    .replaceAll('-', '')
+                );
+
+        }
+    );
+
+}
+
 function getCurrentDateNumber() {
 
     const year =
@@ -70,31 +92,25 @@ function featureVisible(
     currentDate
 ) {
 
-    const timeEnabled =
-        document.getElementById(
+    if (
+        !document
+        .getElementById(
             'time-filter-toggle'
-        ).checked;
+        )
+        .checked
+    ) {
 
-    if (!timeEnabled) {
         return true;
     }
 
-    const startDate =
-        dateStringToNumber(
-            feature.properties.start
-        );
-
-    const endDate =
-        dateStringToNumber(
-            feature.properties.end
-        );
-
     return (
-        currentDate >= startDate &&
-        currentDate < endDate
+        currentDate >=
+        feature.properties.startNum
+        &&
+        currentDate <
+        feature.properties.endNum
     );
 }
-
 
 /*
 -------------------------------------------------

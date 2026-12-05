@@ -98,14 +98,29 @@ function buildStationPopup(feature) {
 function addRailPopup(
     feature,
     layer
-) {
+){
 
-    layer.bindPopup(
-        buildRailPopup(feature),
-        {
-            maxWidth: 300
+    layer.on(
+        'click',
+        () => {
+
+            if (
+                !layer.getPopup()
+            ) {
+
+                layer.bindPopup(
+                    buildRailPopup(
+                        feature
+                    ),
+                    {
+                        maxWidth: 300
+                    }
+                );
+            }
+
         }
     );
+
 }
 
 
@@ -117,14 +132,29 @@ function addRailPopup(
 function addStationPopup(
     feature,
     layer
-) {
+){
 
-    layer.bindPopup(
-        buildStationPopup(feature),
-        {
-            maxWidth: 300
+    layer.on(
+        'click',
+        () => {
+
+            if (
+                !layer.getPopup()
+            ) {
+
+                layer.bindPopup(
+                    buildStationPopup(
+                        feature
+                    ),
+                    {
+                        maxWidth: 300
+                    }
+                );
+            }
+
         }
     );
+
 }
 
 

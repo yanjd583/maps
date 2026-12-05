@@ -159,7 +159,7 @@ function requestUpdate() {
                 }
 
             },
-            100
+            250
         );
 }
 

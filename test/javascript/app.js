@@ -17,8 +17,7 @@ const canvasRenderer = L.canvas();
 const map = L.map(
     'map',
     {
-        zoomSnap:
-            MAP_CONFIG.zoomSnap,
+        zoomSnap: 0.1,
 
         renderer:
             canvasRenderer
@@ -138,13 +137,21 @@ async function loadAllGeoJSON() {
                             station
                         );
 
+                        const railBounds =
+                            L.geoJSON(rail)
+                             .getBounds();
+
                         return {
-
+                        
                             ...region,
-
+                        
                             rail,
-
-                            station
+                        
+                            station,
+                        
+                            bounds:
+                                railBounds
+                        
                         };
                     }
                 )
@@ -234,6 +241,13 @@ function createStationNameLayer(
     region
 ) {
 
+    if(
+        map.getZoom() <
+        LABEL_CONFIG.minZoom
+    ){
+        return null;
+    }
+
     return L.geoJSON(
         region.station,
         {
@@ -269,7 +283,13 @@ function updateLayer() {
             路線
             --------------------
             */
-
+            if (
+                !regionVisible(
+                    region
+                )
+            ) {
+                return;
+            }
             const railLayer =
                 createRailLayer(
                     region
@@ -310,10 +330,19 @@ function updateLayer() {
             --------------------
             */
 
+
             const stationNameLayer =
-                createStationNameLayer(
-                    region
+                createStationNameLayer(region);
+
+            if (stationNameLayer) {
+            
+                stationNameLayer.addTo(map);
+            
+                currentLayers.push(
+                    stationNameLayer
                 );
+            }
+
 
             stationNameLayer.addTo(
                 map
@@ -352,6 +381,17 @@ map.on(
     }
 );
 
+function regionVisible(
+    region
+) {
+
+    const mapBounds =
+        map.getBounds();
+
+    return mapBounds.intersects(
+        region.bounds
+    );
+}
 
 /*
 -------------------------------------------------
