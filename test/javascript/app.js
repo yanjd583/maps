@@ -290,10 +290,22 @@ function updateLayer() {
         item => {
 
             if (
-                !regionVisible(
-                    item.region
+                !featureOnScreen(
+                    item
                 )
             ) {
+            
+                if (
+                    map.hasLayer(
+                        item.layer
+                    )
+                ) {
+                
+                    map.removeLayer(
+                        item.layer
+                    );
+                }
+            
                 return;
             }
 
@@ -303,16 +315,20 @@ function updateLayer() {
                     currentDate
                 );
 
-            if (
-                visible
-            ) {
-
+            if (visible) {
+            
+                item.layer.setStyle(
+                    getRailStyle(
+                        item.feature
+                    )
+                );
+            
                 if (
                     !map.hasLayer(
                         item.layer
                     )
                 ) {
-
+                
                     item.layer.addTo(
                         map
                     );
@@ -344,6 +360,16 @@ function updateLayer() {
 
     regionData.forEach(
         region => {
+
+            if (
+                !map.getBounds()
+                     .pad(0.5)
+                     .intersects(
+                          region.bounds
+                      )
+            ) {
+                return;
+            }
 
             const stationLayer =
                 createStationLayer(
@@ -388,30 +414,53 @@ function buildRailLayerPool() {
 
         region.rail.features.forEach(feature => {
 
-            const layer = L.geoJSON(
-                feature,
-                {
-                    renderer:
-                        canvasRenderer,
+            const layer =
+                L.geoJSON(
+                    feature,
+                    {
+                        renderer:
+                            canvasRenderer,
 
-                    style:
-                        getRailStyle,
+                        style:
+                            getRailStyle,
 
-                    onEachFeature:
-                        addRailPopup
-                }
-            );
+                        onEachFeature:
+                            addRailPopup
+                    }
+                );
+
+            const bounds =
+                layer.getBounds();
 
             railLayerPool.push({
+
                 region,
+
                 feature,
-                layer
+
+                layer,
+
+                bounds
+
             });
 
         });
 
     });
 
+}
+
+function featureOnScreen(
+    item
+) {
+
+    const mapBounds =
+        map.getBounds()
+        .pad(0.5);
+
+    return mapBounds.intersects(
+        item.bounds
+    );
 }
 
 /*
@@ -438,18 +487,14 @@ map.on(
     }
 );
 
-function regionVisible(
-    region
-) {
+map.on(
+    'moveend',
+    () => {
 
-    const mapBounds =
-        map.getBounds()
-        .pad(1);
+        updateLayer();
 
-    return mapBounds.intersects(
-        region.bounds
-    );
-}
+    }
+);
 
 /*
 -------------------------------------------------
