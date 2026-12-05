@@ -22,7 +22,11 @@ L.tileLayer(
 
 const layerConfigs = {
     exp: {
-        file: "keikenchi/25.geojson",
+        files: {
+            "1950": "keikenchi/50.geojson",
+            "1995": "keikenchi/95.geojson",
+            "2025": "keikenchi/25.geojson"
+        },
         attribute: "N03_008",
         colorMap: {
             "1": "#0446ff88",
@@ -54,6 +58,7 @@ const layerConfigs = {
 
 };
 
+let expLayer = null;
 
 //====================================================
 // 色取得
@@ -85,11 +90,76 @@ function createPopup(feature) {
     for (const key in feature.properties) {
 
         html +=
-            `<b>${key}</b>: `
-            + `${feature.properties[key]}<br>`;
+            `<b>${key}</b>: ${feature.properties[key]}<br>`;
     }
 
     return html;
+}
+
+function loadExpLayer(year){
+
+    const config =
+        layerConfigs.exp;
+
+    fetch(
+        config.files[year]
+    )
+
+    .then(response =>
+        response.json()
+    )
+
+    .then(data => {
+
+        if(expLayer){
+
+            map.removeLayer(
+                expLayer
+            );
+
+        }
+
+        expLayer = L.geoJSON(
+            data,
+            {
+
+                style:function(feature){
+
+                    const color =
+                        getFeatureColor(
+                            feature,
+                            config
+                        );
+
+                    return {
+
+                        color:color,
+                        fillColor:color,
+                        weight:2,
+                        fillOpacity:0.6
+
+                    };
+                },
+
+                onEachFeature:
+                function(
+                    feature,
+                    layer
+                ){
+
+                    layer.bindPopup(
+                        createPopup(feature)
+                    );
+
+                }
+
+            }
+        );
+
+        expLayer.addTo(map);
+
+    });
+
 }
 
 
@@ -207,6 +277,23 @@ const layerControl =
 //====================================================
 // 読込
 //====================================================
+loadGeoJSON("ekimei");
 
-Object.keys(layerConfigs)
-    .forEach(loadGeoJSON);
+loadGeoJSON("memo");
+
+loadExpLayer("2025");
+
+document
+    .getElementById(
+        "expYear"
+    )
+    .addEventListener(
+        "change",
+        function(){
+
+            loadExpLayer(
+                this.value
+            );
+
+        }
+    );
