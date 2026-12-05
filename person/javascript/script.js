@@ -16,18 +16,7 @@ L.tileLayer(
 
 const layerConfigs = {
     1950: {
-        files: "keikenchi/50.geojson",
-        attribute: "N03_008",
-        colorMap: {"1": "#0446ff88",
-                   "2": "#00aaff88",
-                   "3": "#00aa0088",
-                   "4": "#ffaa0088",
-                   "5": "#ff000088"},
-        defaultColor: "#ffffff88"
-    },
-    
-    1995: {
-        file: "keikenchi/95.geojson",
+        file: "keikenchi/50.geojson",
         attribute: "N03_008",
         colorMap: {"1": "#0446ff88",
                    "2": "#00aaff88",
@@ -37,6 +26,16 @@ const layerConfigs = {
         defaultColor: "#ffffff88"
     },
 
+    1995: {
+        files: "keikenchi/95.geojson",
+        attribute: "N03_008",
+        colorMap: {"1": "#0446ff88",
+                   "2": "#00aaff88",
+                   "3": "#00aa0088",
+                   "4": "#ffaa0088",
+                   "5": "#ff000088"},
+        defaultColor: "#ffffff88"
+    },
     2025: {
         file: "keikenchi/25.geojson",
         attribute: "N03_008",
@@ -91,6 +90,37 @@ function createPopup(feature) {
     return html;
 }
 
+function loadExpLayer(year){
+    const config = layerConfigs.exp;
+    fetch(config.files[year])
+    .then(response => response.json())
+    .then(data => {
+        if(expLayer){map.removeLayer(expLayer);}
+        expLayer = L.geoJSON(
+            data,
+            {
+                style:function(feature){
+                    const color =
+                        getFeatureColor(
+                            feature,
+                            config
+                        );
+                    return {color:"#000",
+                            fillColor:color,
+                            weight:1,
+                            fillOpacity:0.6};
+                },
+                onEachFeature:
+                function(feature, layer){
+                    layer.bindPopup(createPopup(feature));
+                }
+            }
+        );
+        expLayer.addTo(map);
+    });
+}
+
+
 //====================================================
 // load geojson
 //====================================================
@@ -120,7 +150,7 @@ function loadGeoJSON(layerKey) {
                                     radius: 4,
                                     fillColor: color,
                                     color: "#000",
-                                    weight: 0.7,
+                                    weight: 0.5,
                                     opacity: 1,
                                     fillOpacity: 0.3
                                 }
@@ -157,9 +187,9 @@ const layerControl =
 // 読込
 //====================================================
 
-loadExpLayer("1950");
-loadExpLayer("1995");
-loadExpLayer("2025");
+loadGeoJSON("1950");
+loadGeoJSON("1995");
+loadGeoJSON("2025");
 
 loadGeoJSON("memo");
 
