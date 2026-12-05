@@ -26,6 +26,11 @@ map.getPane("memoPane").style.zIndex = 200;
 map.createPane("ekimeiPane");
 map.getPane("ekimeiPane").style.zIndex = 300;
 
+//====================================================
+// レイヤ管理
+//====================================================
+
+const layerObjects = {};
 
 //====================================================
 // レイヤ設定
@@ -33,6 +38,7 @@ map.getPane("ekimeiPane").style.zIndex = 300;
 
 const layerConfigs = {
     1950: {
+        name: "経県値(1950の自治体)",
         pane: "expPane",
         file: "keikenchi/50.geojson",
         attribute: "N03_008",
@@ -45,6 +51,7 @@ const layerConfigs = {
     },
 
     1995: {
+        name: "経県値(1995の自治体)",
         pane: "expPane",
         file: "keikenchi/95.geojson",
         attribute: "N03_008",
@@ -56,6 +63,7 @@ const layerConfigs = {
         defaultColor: "#ffffff88"
     },
     2025: {
+        name: "経県値(2025の自治体)",
         pane: "expPane",
         file: "keikenchi/25.geojson",
         attribute: "N03_008",
@@ -68,6 +76,7 @@ const layerConfigs = {
     },
 
     memo: {
+        name: "駅メモ",
         pane: "memoPane",
         file: "memo/ekimemo.geojson",
         attribute: "memo_TF",
@@ -76,6 +85,7 @@ const layerConfigs = {
     },
 
     ekimei: {
+        name: "国鉄駅名全百科",
         pane: "ekimeiPane",
         file: "ekimei/station.geojson",
         attribute: "eki_TF",
@@ -91,13 +101,13 @@ let expLayer = null;
 // 色取得
 //====================================================
 
-function getFeatureColor(feature, config) {
-    const value =
-        feature.properties[config.attribute];
+function getFeatureColor(feature, config){
     return (
-        config.colorMap[value]
-        || config.defaultColor
+        config.colorMap[feature.properties[config.attribute]]
+        ||
+        config.defaultColor
     );
+
 }
 
 //====================================================
@@ -154,15 +164,14 @@ function loadGeoJSON(layerKey) {
                     }
                 }
             );
-            layer.addTo(map);
-
-            if(layerKey === "1950" ||
-               layerKey === "1995" ||
-               layerKey === "2025"){
-                layer.bringToBack();
+            layerObjects[layerKey] = layer;
+            if (layerKey === "2025" ||
+                layerKey === "ekimei"
+            ) {
+                layer.addTo(map);
             }
-
-            layerControl.addOverlay(layer, layerKey);
+            layerControl.addOverlay(layer, config.name);
+            updateLegend();
         })
         .catch(error => {console.error(layerKey, error);});
 }
@@ -172,8 +181,14 @@ function loadGeoJSON(layerKey) {
 // レイヤコントロール
 //====================================================
 
-
-
+const layerControl =
+    L.control.layers(
+        {},
+        {},
+        {
+            collapsed: false
+        }
+    ).addTo(map);
 
 //====================================================
 // 読込
