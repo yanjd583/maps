@@ -36,46 +36,33 @@ const layerObjects = {};
 // レイヤ設定
 //====================================================
 
+const keikenchiBase = {
+    pane: "expPane",
+    attribute: "N03_008",
+    colorMap: {
+        "1": "#0446ff",
+        "2": "#00aaff",
+        "3": "#00aa00",
+        "4": "#ffaa00",
+        "5": "#ff0000"
+    },
+    defaultColor: "#ffffff",
+    fillOpacity: 0.3
+};
+
 const layerConfigs = {
     1950: {
+        ...keikenchiBase,
         name: "経県値(1950の自治体)",
-        pane: "expPane",
-        file: "keikenchi/50.geojson",
-        attribute: "N03_008",
-        colorMap: {1: "#0446ff",
-                   2: "#00aaff",
-                   3: "#00aa00",
-                   4: "#ffaa00",
-                   5: "#ff0000"},
-        defaultColor: "#ffffff",
-        fillOpacity: 0.6
     },
 
     1995: {
+        ...keikenchiBase,
         name: "経県値(1995の自治体)",
-        pane: "expPane",
-        file: "keikenchi/95.geojson",
-        attribute: "N03_008",
-        colorMap: {1: "#0446ff",
-                   2: "#00aaff",
-                   3: "#00aa00",
-                   4: "#ffaa00",
-                   5: "#ff0000"},
-        defaultColor: "#ffffff",
-        fillOpacity: 0.6
     },
     2025: {
+        ...keikenchiBase,
         name: "経県値(2025の自治体)",
-        pane: "expPane",
-        file: "keikenchi/25.geojson",
-        attribute: "N03_008",
-        colorMap: {1: "#0446ff",
-                   2: "#00aaff",
-                   3: "#00aa00",
-                   4: "#ffaa00",
-                   5: "#ff0000"},
-        defaultColor: "#ffffff",
-        fillOpacity: 0.6
     },
 
     memo: {
