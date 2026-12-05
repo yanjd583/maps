@@ -48,7 +48,7 @@ let regionData = [];
 
 let currentLayers = [];
 
-
+let railLayerPool = [];
 /*
 -------------------------------------------------
 レイヤ削除
@@ -159,6 +159,8 @@ async function loadAllGeoJSON() {
             );
 
         regionData = results;
+
+        buildRailLayerPool();
 
         updateLayer();
 
@@ -275,40 +277,73 @@ function updateLayer() {
 
     clearLayers();
 
-    regionData.forEach(
-        region => {
+    const currentDate =
+        getCurrentDateNumber();
 
-            /*
-            --------------------
-            路線
-            --------------------
-            */
+    /*
+    ==================================
+    路線レイヤ再利用
+    ==================================
+    */
+
+    railLayerPool.forEach(
+        item => {
+
             if (
                 !regionVisible(
-                    region
+                    item.region
                 )
             ) {
                 return;
             }
-            const railLayer =
-                createRailLayer(
-                    region
+
+            const visible =
+                featureVisibleFast(
+                    item.feature,
+                    currentDate
                 );
 
-            railLayer.addTo(
-                map
-            );
+            if (
+                visible
+            ) {
 
-            currentLayers.push(
-                railLayer
-            );
+                if (
+                    !map.hasLayer(
+                        item.layer
+                    )
+                ) {
 
+                    item.layer.addTo(
+                        map
+                    );
+                }
 
-            /*
-            --------------------
-            駅
-            --------------------
-            */
+            } else {
+
+                if (
+                    map.hasLayer(
+                        item.layer
+                    )
+                ) {
+
+                    map.removeLayer(
+                        item.layer
+                    );
+                }
+
+            }
+
+        }
+    );
+
+    /*
+    ==================================
+    駅・駅名はまだ従来方式
+    ==================================
+    */
+
+    regionData.forEach(
+        region => {
 
             const stationLayer =
                 createStationLayer(
@@ -323,39 +358,61 @@ function updateLayer() {
                 stationLayer
             );
 
-
-            /*
-            --------------------
-            駅名
-            --------------------
-            */
-
-
             const stationNameLayer =
-                createStationNameLayer(region);
+                createStationNameLayer(
+                    region
+                );
 
-            if (stationNameLayer) {
-            
-                stationNameLayer.addTo(map);
-            
+            if (
+                stationNameLayer
+            ) {
+
+                stationNameLayer.addTo(
+                    map
+                );
+
                 currentLayers.push(
                     stationNameLayer
                 );
             }
 
-
-            stationNameLayer.addTo(
-                map
-            );
-
-            currentLayers.push(
-                stationNameLayer
-            );
-
-        });
+        }
+    );
 
 }
 
+
+function buildRailLayerPool() {
+
+    regionData.forEach(region => {
+
+        region.rail.features.forEach(feature => {
+
+            const layer = L.geoJSON(
+                feature,
+                {
+                    renderer:
+                        canvasRenderer,
+
+                    style:
+                        getRailStyle,
+
+                    onEachFeature:
+                        addRailPopup
+                }
+            );
+
+            railLayerPool.push({
+                region,
+                feature,
+                layer
+            });
+
+        });
+
+    });
+
+}
 
 /*
 -------------------------------------------------
@@ -386,7 +443,8 @@ function regionVisible(
 ) {
 
     const mapBounds =
-        map.getBounds();
+        map.getBounds()
+        .pad(1);
 
     return mapBounds.intersects(
         region.bounds
