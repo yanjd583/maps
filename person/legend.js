@@ -21,11 +21,12 @@ function updateLegend(){
     ){
         html +=
             "<div class='legend-title'>経県値</div>" +
-            "<div><span class='legend-symbol' style='background:#0446ff'></span>1</div>" +
-            "<div><span class='legend-symbol' style='background:#00aaff'></span>2</div>" +
-            "<div><span class='legend-symbol' style='background:#00aa00'></span>3</div>" +
-            "<div><span class='legend-symbol' style='background:#ffaa00'></span>4</div>" +
-            "<div><span class='legend-symbol' style='background:#ff0000'></span>5</div>";
+            "<div><span class='legend-symbol' style='background:#ffffff'></span>未訪問</div>" +
+            "<div><span class='legend-symbol' style='background:#0446ff'></span>通過</div>" +
+            "<div><span class='legend-symbol' style='background:#00aaff'></span>接地</div>" +
+            "<div><span class='legend-symbol' style='background:#00aa00'></span>短時間滞在</div>" +
+            "<div><span class='legend-symbol' style='background:#ffaa00'></span>長時間滞在</div>" +
+            "<div><span class='legend-symbol' style='background:#ff0000'></span>宿泊</div>";
     }
 
     if(map.hasLayer(layerObjects["memo"])){

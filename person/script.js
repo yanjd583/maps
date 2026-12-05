@@ -42,11 +42,11 @@ const layerConfigs = {
         pane: "expPane",
         file: "keikenchi/50.geojson",
         attribute: "N03_008",
-        colorMap: {"1": "#0446ff88",
-                   "2": "#00aaff88",
-                   "3": "#00aa0088",
-                   "4": "#ffaa0088",
-                   "5": "#ff000088"},
+        colorMap: {"1": "#0446ff",
+                   "2": "#00aaff",
+                   "3": "#00aa00",
+                   "4": "#ffaa00",
+                   "5": "#ff0000"},
         defaultColor: "#ffffff88"
     },
 
@@ -55,11 +55,11 @@ const layerConfigs = {
         pane: "expPane",
         file: "keikenchi/95.geojson",
         attribute: "N03_008",
-        colorMap: {"1": "#0446ff88",
-                   "2": "#00aaff88",
-                   "3": "#00aa0088",
-                   "4": "#ffaa0088",
-                   "5": "#ff000088"},
+        colorMap: {"1": "#0446ff",
+                   "2": "#00aaff",
+                   "3": "#00aa00",
+                   "4": "#ffaa00",
+                   "5": "#ff0000"},
         defaultColor: "#ffffff88"
     },
     2025: {
@@ -67,11 +67,11 @@ const layerConfigs = {
         pane: "expPane",
         file: "keikenchi/25.geojson",
         attribute: "N03_008",
-        colorMap: {"1": "#0446ff88",
-                   "2": "#00aaff88",
-                   "3": "#00aa0088",
-                   "4": "#ffaa0088",
-                   "5": "#ff000088"},
+        colorMap: {"1": "#0446ff",
+                   "2": "#00aaff",
+                   "3": "#00aa00",
+                   "4": "#ffaa00",
+                   "5": "#ff0000"},
         defaultColor: "#ffffff88"
     },
 
@@ -155,7 +155,7 @@ function loadGeoJSON(layerKey) {
                              color: "#000",
                              weight: 0.5,
                              opacity: 1,
-                             fillOpacity: 0.3}
+                             fillOpacity: 1}
                         );
                     },
                 
