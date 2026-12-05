@@ -194,7 +194,7 @@ function loadGeoJSON(
 
                         return {
 
-                            color: color,
+                            color: "#000",
                             fillColor: color,
                             weight: 2,
                             fillOpacity: 0.6
@@ -217,11 +217,12 @@ function loadGeoJSON(
                             return L.circleMarker(
                                 latlng,
                                 {
-                                    radius: 7,
+                                    radius: 4,
                                     fillColor: color,
                                     color: "#000",
                                     weight: 1,
-                                    fillOpacity: 0.8
+                                    opacity: 1,
+                                    fillOpacity: 0.3
                                 }
                             );
                         },
