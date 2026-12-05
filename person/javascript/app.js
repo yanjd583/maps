@@ -145,11 +145,13 @@ async function loadAllGeoJSON() {
                         
                             station,
                         
-                            railFeatureBounds:
-                                getFeatureBounds(rail),
+                            railBounds:
+                                L.geoJSON(rail)
+                                  .getBounds(),
 
-                            stationFeatureBounds:
-                                getFeatureBounds(station)
+                            stationBounds:
+                                L.geoJSON(station)
+                                  .getBounds()
                         
                         };
                     }
@@ -298,10 +300,12 @@ function updateLayer() {
         region => {
 
             if (
-                !hasFeatureOnScreen(
-                    region.railFeatureBounds,
-                    mapBounds
-                )
+                !mapBounds
+                    .pad(0.5)
+                    .intersects(
+                        region.railBounds
+                    )
+
             ) {
             
                 if (
@@ -381,10 +385,11 @@ function updateLayer() {
             }
 
             if (
-                !hasFeatureOnScreen(
-                    region.stationFeatureBounds,
-                    mapBounds
-                )
+                !mapBounds
+                    .pad(0.5)
+                    .intersects(
+                        region.stationBounds
+                    )
             ) {
                 return;
             }
@@ -425,27 +430,7 @@ function updateLayer() {
 
 }
 
-function getFeatureBounds(data) {
 
-    return data.features.map(
-        feature =>
-            L.geoJSON(feature)
-             .getBounds()
-    );
-}
-
-function hasFeatureOnScreen(
-    featureBounds,
-    mapBounds
-) {
-
-    return featureBounds.some(
-        bounds =>
-            mapBounds.intersects(
-                bounds
-            )
-    );
-}
 
 /*
 -------------------------------------------------
