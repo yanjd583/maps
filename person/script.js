@@ -18,13 +18,13 @@ L.tileLayer(
 map.createPane("expPane");
 map.getPane("expPane").style.zIndex = 300;
 
-// メモ（前面）
+// メモ
 map.createPane("memoPane");
-map.getPane("memoPane").style.zIndex = 400;
+map.getPane("memoPane").style.zIndex = 500;
 
-// 駅名（前面）
+// 駅名
 map.createPane("ekimeiPane");
-map.getPane("ekimeiPane").style.zIndex = 500;
+map.getPane("ekimeiPane").style.zIndex = 600;
 
 //====================================================
 // レイヤ管理
@@ -54,15 +54,18 @@ const layerConfigs = {
     1950: {
         ...keikenchiBase,
         name: "経県値(1950の自治体)",
+        file: "keikenchi/50.geojson"
     },
 
     1995: {
         ...keikenchiBase,
         name: "経県値(1995の自治体)",
+        file: "keikenchi/95.geojson"
     },
     2025: {
         ...keikenchiBase,
         name: "経県値(2025の自治体)",
+        file: "keikenchi/25.geojson"
     },
 
     memo: {
