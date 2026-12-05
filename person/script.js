@@ -42,12 +42,13 @@ const layerConfigs = {
         pane: "expPane",
         file: "keikenchi/50.geojson",
         attribute: "N03_008",
-        colorMap: {"1": "#0446ff",
-                   "2": "#00aaff",
-                   "3": "#00aa00",
-                   "4": "#ffaa00",
-                   "5": "#ff0000"},
-        defaultColor: "#ffffff88"
+        colorMap: {1: "#0446ff",
+                   2: "#00aaff",
+                   3: "#00aa00",
+                   4: "#ffaa00",
+                   5: "#ff0000"},
+        defaultColor: "#ffffff",
+        fillOpacity: 0.6
     },
 
     1995: {
@@ -55,24 +56,26 @@ const layerConfigs = {
         pane: "expPane",
         file: "keikenchi/95.geojson",
         attribute: "N03_008",
-        colorMap: {"1": "#0446ff",
-                   "2": "#00aaff",
-                   "3": "#00aa00",
-                   "4": "#ffaa00",
-                   "5": "#ff0000"},
-        defaultColor: "#ffffff88"
+        colorMap: {1: "#0446ff",
+                   2: "#00aaff",
+                   3: "#00aa00",
+                   4: "#ffaa00",
+                   5: "#ff0000"},
+        defaultColor: "#ffffff",
+        fillOpacity: 0.6
     },
     2025: {
         name: "経県値(2025の自治体)",
         pane: "expPane",
         file: "keikenchi/25.geojson",
         attribute: "N03_008",
-        colorMap: {"1": "#0446ff",
-                   "2": "#00aaff",
-                   "3": "#00aa00",
-                   "4": "#ffaa00",
-                   "5": "#ff0000"},
-        defaultColor: "#ffffff88"
+        colorMap: {1: "#0446ff",
+                   2: "#00aaff",
+                   3: "#00aa00",
+                   4: "#ffaa00",
+                   5: "#ff0000"},
+        defaultColor: "#ffffff",
+        fillOpacity: 0.6
     },
 
     memo: {
@@ -80,8 +83,9 @@ const layerConfigs = {
         pane: "memoPane",
         file: "memo/ekimemo.geojson",
         attribute: "memo_TF",
-        colorMap: {"1": "#00aa00"},
-        defaultColor: "#000000"
+        colorMap: {1: "#00aa00"},
+        defaultColor: "#000000",
+        fillOpacity: 1
     },
 
     ekimei: {
@@ -89,8 +93,9 @@ const layerConfigs = {
         pane: "ekimeiPane",
         file: "ekimei/station.geojson",
         attribute: "eki_TF",
-        colorMap: {"1": "#ff0000"},
-        defaultColor: "#0000ff"
+        colorMap: {1: "#ff0000"},
+        defaultColor: "#0000ff",
+        fillOpacity: 1
     },
 
 };
@@ -142,7 +147,7 @@ function loadGeoJSON(layerKey) {
                         return {color: "#000",
                                 fillColor: color,
                                 weight: 0.5,
-                                fillOpacity: 0.6};
+                                fillOpacity: config.fillOpacity};
                     },
                 
                     pointToLayer: function(feature, latlng) {
@@ -155,7 +160,7 @@ function loadGeoJSON(layerKey) {
                              color: "#000",
                              weight: 0.5,
                              opacity: 1,
-                             fillOpacity: 1}
+                             fillOpacity: config.fillOpacity}
                         );
                     },
                 
