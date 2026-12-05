@@ -161,6 +161,13 @@ function stationNameFilter(
         return false;
     }
 
+    if (
+        map.getZoom() <
+        LABEL_CONFIG.minZoom
+    ) {
+        return false;
+    }
+
     const currentDate =
         getCurrentDateNumber();
 
