@@ -88,7 +88,7 @@ const layerConfigs = {
             "3": "#f00"
         },
         fillOpacity: 1,
-        weight: 1
+        weight: 2.5
     },
     memo: {
         name: "駅メモ",
