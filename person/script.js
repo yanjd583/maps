@@ -18,6 +18,10 @@ L.tileLayer(
 map.createPane("expPane");
 map.getPane("expPane").style.zIndex = 300;
 
+// のり
+map.createPane("noriPane");
+map.getPane("noriPane").style.zIndex = 400;
+
 // メモ
 map.createPane("memoPane");
 map.getPane("memoPane").style.zIndex = 500;
@@ -40,14 +44,15 @@ const keikenchiBase = {
     pane: "expPane",
     attribute: "N03_008",
     colorMap: {
-        "1": "#0446ff",
-        "2": "#00aaff",
-        "3": "#00aa00",
-        "4": "#ffaa00",
-        "5": "#ff0000"
+        "1": "#05f",
+        "2": "#0af",
+        "3": "#0a0",
+        "4": "#fa0",
+        "5": "#f00"
     },
-    defaultColor: "#ffffff",
-    fillOpacity: 0.3
+    defaultColor: "#fff",
+    fillOpacity: 0.3,
+    weight: 0.5
 };
 
 const layerConfigs = {
@@ -68,14 +73,29 @@ const layerConfigs = {
         file: "keikenchi/25.geojson"
     },
 
+    nori: {
+        name: "乗りつぶし",
+        pane: "noriPane",
+        file: "nori/nori_Rail.geojson",
+        attribute: "nori_TF",
+        colorMap: {
+            "1": "#05f",
+            "2": "#0a0",
+            "3": "#f00"
+        },
+        defaultColor: "#444",
+        fillOpacity: 1,
+        weight: 1
+    },
     memo: {
         name: "駅メモ",
         pane: "memoPane",
         file: "memo/ekimemo.geojson",
         attribute: "memo_TF",
-        colorMap: {1: "#00aa00"},
-        defaultColor: "#000000",
-        fillOpacity: 1
+        colorMap: {1: "#0a0"},
+        defaultColor: "#000",
+        fillOpacity: 1,
+        weight: 0.5
     },
 
     ekimei: {
@@ -83,9 +103,10 @@ const layerConfigs = {
         pane: "ekimeiPane",
         file: "ekimei/station.geojson",
         attribute: "eki_TF",
-        colorMap: {1: "#ff0000"},
-        defaultColor: "#0000ff",
-        fillOpacity: 1
+        colorMap: {1: "#f00"},
+        defaultColor: "#05f",
+        fillOpacity: 1,
+        weight: 0.5
     },
 
 };
@@ -136,7 +157,7 @@ function loadGeoJSON(layerKey) {
                         const color = getFeatureColor(feature, config);
                         return {color: "#000",
                                 fillColor: color,
-                                weight: 0.5,
+                                weight: config.weight,
                                 fillOpacity: config.fillOpacity};
                     },
                 
@@ -148,7 +169,7 @@ function loadGeoJSON(layerKey) {
                              radius: 4,
                              fillColor: color,
                              color: "#000",
-                             weight: 0.5,
+                             weight: config.weight,
                              opacity: 1,
                              fillOpacity: config.fillOpacity}
                         );
@@ -193,5 +214,6 @@ loadGeoJSON("1950");
 loadGeoJSON("1995");
 loadGeoJSON("2025");
 
+loadGeoJSON("nori");
 loadGeoJSON("memo");
 loadGeoJSON("ekimei");

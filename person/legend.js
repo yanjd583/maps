@@ -44,6 +44,16 @@ function updateLegend(){
             "<div><span style='color:#ff0000'>●</span> 訪問済</div>" +
             "<div><span style='color:#0000ff'>●</span> 未訪問</div>";
     }
+
+    if(map.hasLayer(layerObjects["noti"])){
+        html +=
+            "<hr>" +
+            "<div class='legend-title'>訪問駅</div>" +
+            "<div><span style='color:#ff0000'>●</span> 乗車済み</div>" +
+            "<div><span style='color:#ff0000'>●</span> 廃止後通過</div>" +
+            "<div><span style='color:#ff0000'>●</span> 未乗車</div>" +
+            "<div><span style='color:#0000ff'>●</span> 廃止済み</div>";
+    }
     div.innerHTML = html;
 }
 
