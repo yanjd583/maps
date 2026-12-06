@@ -43,7 +43,7 @@ const layerObjects = {};
 const keikenchiBase = {
     pane: "expPane",
     attribute: "N03_008",
-    colorMap: {
+    fillColor: {
         "1": "#05f",
         "2": "#0af",
         "3": "#0a0",
@@ -51,6 +51,7 @@ const keikenchiBase = {
         "5": "#f00"
     },
     defaultColor: "#fff",
+    lineColor: "#000",
     fillOpacity: 0.3,
     weight: 0.5
 };
@@ -78,12 +79,14 @@ const layerConfigs = {
         pane: "noriPane",
         file: "nori/nori_Rail.geojson",
         attribute: "nori_TF",
-        colorMap: {
+        fillColor: "#fff",
+        defaultColor: "#fff",
+        lineColor: {
+            "0": "#444",
             "1": "#05f",
             "2": "#0a0",
             "3": "#f00"
         },
-        defaultColor: "#444",
         fillOpacity: 1,
         weight: 1
     },
@@ -92,8 +95,9 @@ const layerConfigs = {
         pane: "memoPane",
         file: "memo/ekimemo.geojson",
         attribute: "memo_TF",
-        colorMap: {1: "#0a0"},
+        fillColor: {1: "#0a0"},
         defaultColor: "#000",
+        lineColor: "#000",
         fillOpacity: 1,
         weight: 0.5
     },
@@ -103,8 +107,9 @@ const layerConfigs = {
         pane: "ekimeiPane",
         file: "ekimei/station.geojson",
         attribute: "eki_TF",
-        colorMap: {1: "#f00"},
+        fillColor: {1: "#f00"},
         defaultColor: "#05f",
+        lineColor: "#000",
         fillOpacity: 1,
         weight: 0.5
     },
@@ -118,12 +123,17 @@ let expLayer = null;
 //====================================================
 
 function getFeatureColor(feature, config){
-    return (
-        config.colorMap[feature.properties[config.attribute]]
-        ||
-        config.defaultColor
-    );
+    const attributeValue = feature.properties[config.attribute];
 
+    const fillColor = typeof config.fillColor === "object"
+        ? (config.fillColor[attributeValue] || config.defaultColor)
+        : config.fillColor;
+
+    const lineColor = typeof config.lineColor === "object"
+        ? (config.lineColor[attributeValue] || "#000")
+        : config.lineColor;
+
+    return [fillColor, lineColor];
 }
 
 //====================================================
@@ -154,21 +164,21 @@ function loadGeoJSON(layerKey) {
                 {
                     pane: config.pane,
                     style: function(feature) {
-                        const color = getFeatureColor(feature, config);
-                        return {color: "#000",
-                                fillColor: color,
+                        const [fillColor, lineColor] = getFeatureColor(feature, config);
+                        return {color: lineColor,
+                                fillColor: fillColor,
                                 weight: config.weight,
                                 fillOpacity: config.fillOpacity};
                     },
                 
                     pointToLayer: function(feature, latlng) {
-                        const color = getFeatureColor(feature, config);
+                        const [fillColor, lineColor] = getFeatureColor(feature, config);
                         return L.circleMarker(
                             latlng,
                             {pane: config.pane,
                              radius: 4,
-                             fillColor: color,
-                             color: "#000",
+                             fillColor: fillColor,
+                             color: lineColor,
                              weight: config.weight,
                              opacity: 1,
                              fillOpacity: config.fillOpacity}
