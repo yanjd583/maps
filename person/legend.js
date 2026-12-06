@@ -49,10 +49,10 @@ function updateLegend(){
     html +=
         "<hr>" +
         "<div class='legend-title'>乗りつぶし</div>" +
-        "<div><span style='color:#444'>━</span> 未乗車</div>" +
-        "<div><span style='color:#05f'>━</span> 乗車済み</div>" +
+        "<div><span style='color:#f00'>━</span> 乗車済み</div>" +
         "<div><span style='color:#0a0'>━</span> 廃止後通過</div>" +
-        "<div><span style='color:#f00'>━</span> 廃止済み</div>";
+        "<div><span style='color:#05f'>━</span> 未乗車</div>" +
+        "<div><span style='color:#444'>━</span> 廃止済み</div>";
     }
     div.innerHTML = html;
 }
