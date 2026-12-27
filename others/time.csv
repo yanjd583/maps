@@ -1,0 +1,10 @@
+﻿No,latitude,longitude,elevation,localtime,country
+東京,35.68875543, 139.6919098,41.4,Asia/Tokyo,日本標準時
+大阪,34.69370843, 135.5021199,3.3,Asia/Tokyo,日本標準時
+アムステルダム,52.367935,4.900364,2,Europe/Amsterdam,中部欧州標準時
+ブリュッセル,50.843611,4.3575,13,Europe/Brussels,中部欧州標準時
+成都,30.663611,104.066667,502,Asia/Shanghai,中国標準時
+ムルマンスク,68.966667,33.083333,50,Europe/Moscow,ロシア標準時モスクワ時間
+到達不能極基地,-82.1,54.966667,3800,Etc/GMT-4,***
+,,,,,
+https://gist.github.com/Soheab/3bec6dd6c1e90962ef46b8545823820d#europe,,,,,
